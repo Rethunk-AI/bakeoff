@@ -77,4 +77,4 @@ datasets/ results/   generated artifacts (gitignored)
 
 ## Gate budget
 
-Budget: 10 s warm, 30 s cold. pytest runs single-process (no xdist) and is the slowest step; there is no turbo, so no step is duplicated. Do not add `-n auto`: it oversubscribes the cores for a suite this size.
+pytest runs single-process (no xdist) and is the slowest step; there is no turbo, so no step is duplicated. Do not add `-n auto`: it oversubscribes the cores for a suite this size.

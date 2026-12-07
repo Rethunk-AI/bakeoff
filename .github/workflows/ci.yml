@@ -16,6 +16,9 @@ concurrency:
 
 jobs:
   go-migrate:
+    permissions:
+      contents: read
+      actions: write # setup-go deletes the cache entry it superseded
     name: go (lint + vuln + test)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -39,7 +42,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Rethunk-Tech/gh-actions/setup-go@ed6afe0e127f69c7da2c8178521fa0d049176a00 # v1.36
+      - uses: Rethunk-Tech/gh-actions/setup-go@137cc7a9323938b98c8e4883ce1229263b20dcd2 # v1.37
         with:
           go-version-file: migrate/go.mod
           run-lint: "true"
@@ -71,7 +74,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Rethunk-Tech/gh-actions/setup-python@ed6afe0e127f69c7da2c8178521fa0d049176a00 # v1.36
+      - uses: Rethunk-Tech/gh-actions/setup-python@137cc7a9323938b98c8e4883ce1229263b20dcd2 # v1.37
         with:
           python-version: ${{ matrix.python-version }}
           install-args: --all-extras

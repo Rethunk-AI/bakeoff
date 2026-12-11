@@ -507,7 +507,7 @@ func (r *MigrationRunner) migrateRecords(
 
 		// Randomize order after first rejection to avoid starvation.
 		if st.firstRejection {
-			rand.Shuffle(len(rows), func(i, j int) { rows[i], rows[j] = rows[j], rows[i] }) //nolint:gosec // row order is randomized only to avoid migration starvation, not for security
+			rand.Shuffle(len(rows), func(i, j int) { rows[i], rows[j] = rows[j], rows[i] })
 		}
 
 		processStart := time.Now()

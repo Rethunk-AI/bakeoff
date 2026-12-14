@@ -1,3 +1,6 @@
+# README.md and LICENSE stay out: pyproject.toml reads both at package build.
+inert = ["AGENTS.md", "CLAUDE.md", "CHANGELOG.md", "CONTRIBUTING.md", "HUMANS.md", "QUEUE.md", "SECURITY.md", "specs/**", ".github/ISSUE_TEMPLATE/**", ".github/pull_request_template.md"]
+
 [gates.deps]
 run = "uv run deptry ."
 

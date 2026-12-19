@@ -656,7 +656,7 @@ func (r *MigrationRunner) atomicSwap(ctx context.Context, source, shadow, oldNam
 	if err != nil {
 		return err
 	}
-	defer tx.Rollback(ctx) //nolint:errcheck // rollback is best-effort after commit or an earlier failure
+	defer tx.Rollback(ctx)
 	if _, err := tx.Exec(ctx, fmt.Sprintf("ALTER TABLE %s RENAME TO %s", source, oldName)); err != nil {
 		return err
 	}

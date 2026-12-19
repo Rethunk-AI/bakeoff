@@ -9,7 +9,7 @@ package migrate
 
 import (
 	"context"
-	"crypto/md5" //nolint:gosec // backs the script-selectable md5 hash method, not a security primitive
+	"crypto/md5"
 	"crypto/sha256"
 	"crypto/sha512"
 	"fmt"
@@ -253,7 +253,7 @@ func hashBuiltin() tengo.CallableFunc {
 			h := sha512.Sum512(data)
 			result = fmt.Sprintf("%x", h[:])
 		case "md5":
-			h := md5.Sum(data) //nolint:gosec // script-selected md5 checksum for content comparison, not a security primitive
+			h := md5.Sum(data)
 			result = fmt.Sprintf("%x", h[:])
 		case "blake2b":
 			h, err := blake2b.New256(nil)
@@ -329,7 +329,7 @@ func fieldBuiltin() tengo.CallableFunc {
 }
 
 // parseSelectArgs validates and extracts (table, where, fields) from select* args.
-func parseSelectArgs(fn string, args []tengo.Object) (string, tengo.Object, tengo.Object, error) { //nolint:ireturn // tengo.Object is a third-party interface (d5/tengo); where/fields pass through whatever concrete arg type the caller supplied.
+func parseSelectArgs(fn string, args []tengo.Object) (string, tengo.Object, tengo.Object, error) {
 	if len(args) < 1 || len(args) > 3 {
 		return "", nil, nil, fmt.Errorf("%s expects 1–3 args (table, [where], [fields])", fn)
 	}

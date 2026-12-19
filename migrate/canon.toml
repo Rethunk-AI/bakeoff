@@ -1,0 +1,3 @@
+[deviations]
+"go-golangci-lint-00013 ireturn.allow:github.com/d5/tengo/v2.Object" = "tengo.Object is the script runtime's interface; its concrete type follows the script value"
+'go-golangci-lint-00014 rules:^record_builtins\.go$:gosec' = "the script-selectable md5 method implements an external checksum format"

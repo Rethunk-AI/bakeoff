@@ -330,7 +330,7 @@ class TestHoldLifecycle:
                     inner(data[:2] if isinstance(data, str) else data)
                     raise RuntimeError("midway")
 
-                handle.write = boom  # type: ignore[method-assign]
+                monkeypatch.setattr(handle, "write", boom)
             return handle
 
         monkeypatch.setattr(os, "fdopen", partial_fdopen)

@@ -44,7 +44,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Rethunk-Tech/gh-actions/setup-go@f0d929d6021298eb90360c8630c208e854957def # v1.39
+      - uses: Rethunk-Tech/gh-actions/setup-go@dcd8d1d8718ba599e0bf9a24d5745bc20e891c7d # v1.40
         with:
           go-version-file: migrate/go.mod
           lint-version: v2.16.0
@@ -77,7 +77,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Rethunk-Tech/gh-actions/setup-python@f0d929d6021298eb90360c8630c208e854957def # v1.39
+      - uses: Rethunk-Tech/gh-actions/setup-python@dcd8d1d8718ba599e0bf9a24d5745bc20e891c7d # v1.40
         with:
           python-version: ${{ matrix.python-version }}
           install-args: --all-extras
